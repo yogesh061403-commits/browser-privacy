@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <div class="logo-badge">🛡️</div>
+      <div>
+        <h1>Privacy Score</h1>
+        <p id="origin-label" class="subtitle">Checking current site…</p>
+      </div>
+    </header>
+
+    <div class="score-display">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="score-ring-text">
+          <span id="score-value">--</span>
+          <span class="score-max">/100</span>
+        </div>
+      </div>
+      <span id="score-level" class="score-level">Checking…</span>
+    </div>
+
+    <div id="permission-list" class="permission-list"></div>
+
+    <div id="unsupported-msg" class="unsupported-msg hidden">
+      This page type can't be scanned (browser internal pages don't expose permissions to extensions). Try it on a regular website.
+    </div>
+
+  </div>
+
+<script src="privacyScore.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

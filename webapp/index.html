@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browser Privacy Score</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <div class="logo-badge">🛡️</div>
+      <div>
+        <h1>Browser Privacy Score</h1>
+        <p class="subtitle">See exactly what this page can access — live, using your browser's own Permissions API</p>
+      </div>
+    </header>
+
+    <main class="panel score-panel">
+      <div class="score-display">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-ring-text">
+            <span id="score-value">--</span>
+            <span class="score-max">/100</span>
+          </div>
+        </div>
+        <div class="score-meta">
+          <span id="score-level" class="score-level">Checking permissions…</span>
+          <p class="score-desc">This score reflects only what <strong id="origin-label">this page</strong> currently has access to. Grant or deny a permission below and watch it update instantly.</p>
+        </div>
+      </div>
+    </main>
+
+    <section class="panel">
+      <h2>Permission Breakdown</h2>
+      <div id="permission-grid" class="permission-grid"></div>
+    </section>
+
+    <section class="panel about-panel">
+      <h2>Why this matters</h2>
+      <p>
+        Every permission a site holds is a standing capability — it doesn't need to ask again.
+        A privacy-conscious browsing habit is reviewing and revoking permissions you no longer need,
+        the same way you'd remove an old key from your keychain. Try clicking "Request" below on
+        Camera or Location, allow it, then click "How to revoke" to see how to take it back.
+      </p>
+    </section>
+
+  </div>
+
+<script src="privacyScore.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
